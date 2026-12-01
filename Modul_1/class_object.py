@@ -1,15 +1,14 @@
-class Dosen:
-    def __init__(self, nama, nidn):
+class Mahasiswa:
+    def __init__(self, nama, nim):
         self.nama = nama
-        self.nidn = nidn
+        self.nim = nim
 
-    def ajar_mata_kuliah(self, mata_kuliah):
-        return f"Dosen {self.nama} (NIDN: {self.nidn}) mengajar mata kuliah {mata_kuliah}"
+    def perkenalan(self):
+        return f"Halo, saya {self.nama} dengan NIM {self.nim}"
 
+# Pembuatan object
+mhs1 = Mahasiswa("Budi Santoso", "TI001")
+mhs2 = Mahasiswa("Siti Aminah", "TI002")
 
-# Pembuatan object Dosen
-dosen1 = Dosen("Dr. Andi Wijaya", "00112233")
-dosen2 = Dosen("Prof. Rina Kusuma", "00445566")
-
-print(dosen1.ajar_mata_kuliah("Pemrograman Berorientasi Objek"))
-print(dosen2.ajar_mata_kuliah("Struktur Data"))
+print(mhs1.perkenalan())
+print(mhs2.perkenalan())
