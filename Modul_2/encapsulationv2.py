@@ -18,7 +18,7 @@ class Student:
             raise ValueError("credits tidak boleh negatif")
         self._credits += n
 
-    # <--- TAMBAHAN BAGIAN C --->
+    # <--- TAMBAHAN BAGIAN C v2 --->
     def classify(self):
         if self.__gpa >= 3.5:
             return "Cum Laude"
