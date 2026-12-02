@@ -18,21 +18,12 @@ class Student:
             raise ValueError("credits tidak boleh negatif")
         self._credits += n
 
-    def classify(self):
-        if self.__gpa >= 3.5:
-            return "Cum Laude"
-        elif self.__gpa >= 2.5:
-            return "Good"
-        else:
-            return "Remedial"
-
 
 if __name__ == "__main__":
     s = Student("S100", "Ana", 3.1)
     print(s.name)
     print(s.get_gpa())
     s.set_gpa(3.75)
-    s.add_credits(3)
     print(s.get_gpa())
+    s.add_credits(3)
     print(s._credits)
-    print("Status:", s.classify())

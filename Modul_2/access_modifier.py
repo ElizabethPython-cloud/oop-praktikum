@@ -14,7 +14,7 @@ class ProgramStudi:
             raise ValueError("Nama ketua tidak boleh kosong.")
         self._ketua = nama_baru
 
-    # Getter private
+    # Getter private (wajib karena __anggaran private)
     def get_anggaran(self):
         return self.__anggaran
 
@@ -33,31 +33,10 @@ class ProgramStudi:
         return self.__anggaran
 
 
-class Mahasiswa:
-    def __init__(self, nim, nama, semester=1, ipk=0.0):
-        self.nim = nim                  # public
-        self.nama = nama                # public
-        self._semester = semester       # protected
-        self.__ipk = ipk                # private
-
-    # Getter & Setter semester (protected)
-    def get_semester(self):
-        return self._semester
-
-    def set_semester(self, semester_baru):
-        self._semester = semester_baru
-
-    # Getter & Setter IPK (private)
-    def get_ipk(self):
-        return self.__ipk
-
-    def set_ipk(self, ipk_baru):
-        self.__ipk = ipk_baru
-
-
+# Contoh penggunaan
 if __name__ == "__main__":
-    # Contoh penggunaan ProgramStudi dari modul
     ps = ProgramStudi("TI", "Pak Wayan")
+
     print("Kode:", ps.kode)
     print("Ketua Prodi:", ps.get_ketua())
     print("Anggaran:", ps.get_anggaran())
@@ -67,25 +46,3 @@ if __name__ == "__main__":
 
     ps.kurangi_anggaran(100000000)
     print("Anggaran Tersisa:", ps.get_anggaran())
-    print("-" * 40)
-
-    # Latihan Praktikum b: Buat 2 objek Mahasiswa dan tampilkan atributnya
-    mhs1 = Mahasiswa("230101", "Rina", 3, 3.65)
-    mhs2 = Mahasiswa("230102", "Dimas", 5, 3.20)
-
-    print("Mahasiswa 1 -> NIM:", mhs1.nim, "| Nama:", mhs1.nama,
-          "| Semester:", mhs1.get_semester(), "| IPK:", mhs1.get_ipk())
-    print("Mahasiswa 2 -> NIM:", mhs2.nim, "| Nama:", mhs2.nama,
-          "| Semester:", mhs2.get_semester(), "| IPK:", mhs2.get_ipk())
-
-    # Latihan Praktikum c: Ganti semester dan IPK
-    mhs1.set_semester(4)
-    mhs1.set_ipk(3.80)
-    mhs2.set_semester(6)
-    mhs2.set_ipk(3.45)
-
-    print("\nSetelah diubah:")
-    print("Mahasiswa 1 -> NIM:", mhs1.nim, "| Nama:", mhs1.nama,
-          "| Semester:", mhs1.get_semester(), "| IPK:", mhs1.get_ipk())
-    print("Mahasiswa 2 -> NIM:", mhs2.nim, "| Nama:", mhs2.nama,
-          "| Semester:", mhs2.get_semester(), "| IPK:", mhs2.get_ipk())
